@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <meta charset="UTF-8">
+    <title>SentinelChain SIEM Simulator</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="neon.css">
+
+    
+    <script src="ml.js" defer></script>
+    <script src="blockchain.js" defer></script>
+    <script src="console.js" defer></script>
+    <script src="charts.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+<canvas id="matrixCanvas"></canvas>
+
+<header class="header">
+    <h1 class="title glitch" data-text="SentinelChain SIEM">SentinelChain SIEM</h1>
+    <p class="subtitle">AI + Blockchain Threat Intelligence (Simulated)</p>
+</header>
+
+<div class="split-container">
+
+    <!-- LEFT SIDE - MATRIX + HACKER CONSOLE -->
+    <div class="left-panel">
+        <h2 class="panel-title">Live Attack Console</h2>
+        <div id="consoleOutput" class="console"></div>
+    </div>
+
+    <!-- RIGHT SIDE - CYBERPUNK DASHBOARD -->
+    <div class="right-panel">
+
+        <div class="button-row">
+            <button id="connectWalletBtn" class="btn-red">Connect MetaMask</button>
+            <button id="simulateBtn" class="btn-blue">Simulate Threat Event</button>
+        </div>
+
+        <div id="walletAddress" class="wallet-text"></div>
+
+        <div class="card neon-card">
+            <h3>AI Threat Radar</h3>
+            <canvas id="radarChart"></canvas>
+        </div>
+
+        <div class="card neon-card">
+            <h3>Severity Distribution</h3>
+            <canvas id="severityChart"></canvas>
+        </div>
+
+        <div class="card neon-card">
+            <h3>SentinelChain Ledger</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Block</th>
+                        <th>Tx Hash</th>
+                        <th>Severity</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody id="ledgerTable"></tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<!-- POPUP BLOCKCHAIN EXPLORER -->
+<div id="explorerPopup" class="popup">
+    <div class="popup-content">
+        <span id="closePopup" class="close">&times;</span>
+        <h2>Blockchain Transaction</h2>
+        <p><strong>Tx Hash:</strong> <span id="popTx"></span></p>
+        <p><strong>Block:</strong> <span id="popBlock"></span></p>
+        <p><strong>Status:</strong> <span class="success">Success</span></p>
+        <p><strong>Gas Used:</strong> 42,000 units</p>
+        <p><strong>Timestamp:</strong> <span id="popTime"></span></p>
+    </div>
+</div>
+
+</body>
+</html>
